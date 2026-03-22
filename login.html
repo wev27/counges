@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion des Congés - Connexion</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #f0f4f8);
+    margin:0;
+}
+
+header {
+    background:#007bff;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container {
+    max-width:400px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.info-box {
+    text-align:center;
+    margin-bottom:15px;
+    color:#555;
+}
+
+input {
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#0056b3;
+}
+</style>
+</head>
+<body>
+
+<header>Gestion des Congés</header>
+
+<div class="container">
+    <div class="info-box">
+        <h2>EHS Mères et Enfants Lalla Kheira - Mostaganem</h2>
+        <p>Connectez-vous pour gérer vos demandes de congés.</p>
+    </div>
+
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPass" placeholder="Mot de passe">
+    <button id="loginBtn">Se connecter</button>
+</div>
+
+<script>
+// بيانات المستخدمين
+const users = [
+    { email: "admin123@gmail.com", pass: "123456", role: "admin" },
+    { email: "employee123@gmail.com", pass: "123456", role: "employee" }
+];
+
+// تسجيل الدخول
+document.getElementById("loginBtn").addEventListener("click", () => {
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPass").value.trim();
+
+    if(!email || !pass){
+        alert("Veuillez saisir l'email et le mot de passe !");
+        return;
+    }
+
+    const user = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
+
+    if(user){
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        if(user.role === "admin") window.location.href = "admin.html";
+        else window.location.href = "employee.html";
+    } else {
+        alert("Email ou mot de passe incorrect !");
+    }
+});
+</script>
+
+</body>
+</html>

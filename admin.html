@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+body {
+    font-family:'Segoe UI';
+    background: linear-gradient(to right, #e3f2fd, #f0f4f8);
+    margin:0;
+}
+
+header {
+    background:#007bff;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container {
+    max-width:900px;
+    margin:20px auto;
+}
+
+.card {
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:scale(1.02);
+}
+
+.title {
+    font-weight:bold;
+    font-size:18px;
+    color:#007bff;
+}
+
+.status {
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.buttons {
+    margin-top:10px;
+}
+
+button {
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.ok { background:#28a745; color:white; }
+.no { background:#dc3545; color:white; }
+
+.empty {
+    text-align:center;
+    margin-top:40px;
+    color:#777;
+    font-size:18px;
+}
+</style>
+
+</head>
+<body>
+
+<header>📊 Gestion des demandes</header>
+
+<div class="container" id="box"></div>
+
+<script>
+function load(){
+    let requests = JSON.parse(localStorage.getItem("requests")) || [];
+    let html = "";
+
+    if(requests.length === 0){
+        html = "<div class='empty'>Aucune demande pour le moment</div>";
+    }
+
+    requests.forEach((r,i)=>{
+
+        let color = r.status=="Accepté" ? "green" :
+                    r.status=="Refusé" ? "red" : "orange";
+
+        html += `
+        <div class="card">
+            <div class="title">${r.nom} ${r.prenom}</div>
+            <div>👨‍⚕️ Rôle : ${r.role || "Non défini"}</div>
+            <div>🏥 Service : ${r.service}</div>
+            <div>📅 ${r.start} → ${r.end}</div>
+            <div>📝 Motif : ${r.reason || "-"}</div>
+            <div class="status" style="color:${color}">
+                ${r.status}
+            </div>
+
+            <div class="buttons">
+                <button class="ok" onclick="ok(${i})">Accepter</button>
+                <button class="no" onclick="no(${i})">Refuser</button>
+            </div>
+        </div>
+        `;
+    });
+
+    document.getElementById("box").innerHTML = html;
+}
+
+function ok(i){
+    let requests = JSON.parse(localStorage.getItem("requests"));
+    requests[i].status = "Accepté";
+    localStorage.setItem("requests", JSON.stringify(requests));
+    load();
+}
+
+function no(i){
+    let requests = JSON.parse(localStorage.getItem("requests"));
+    requests[i].status = "Refusé";
+    localStorage.setItem("requests", JSON.stringify(requests));
+    load();
+}
+
+load();
+</script>
+
+</body>
+</html>

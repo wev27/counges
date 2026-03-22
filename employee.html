@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord Employé</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(to right, #e3f2fd, #f0f4f8);
+    margin:0;
+}
+
+header {
+    background:#007bff;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container {
+    max-width:500px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.info {
+    text-align:center;
+    margin-bottom:15px;
+    color:#555;
+}
+
+input, select, textarea {
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<header>Bienvenue Employé</header>
+
+<div class="container">
+
+<div class="info">
+EHS Mères et Enfants Lalla Kheira - Mostaganem
+</div>
+
+<h3>Nouvelle demande d'absence</h3>
+
+<input type="text" id="nom" placeholder="Nom">
+<input type="text" id="prenom" placeholder="Prénom">
+
+<select id="service">
+<option value="">Service</option>
+<option>Médecine Générale</option>
+<option>Pédiatrie</option>
+<option>Gynécologie</option>
+<option>Administration</option>
+<option>Maintenance / Technique</option>
+<option>Infirmier / Infirmière</option>
+<option>Nettoyage / Hygiène</option>
+</select>
+
+<select id="type">
+<option value="">Type d'absence</option>
+<option>Congé annuel</option>
+<option>Maladie</option>
+<option>Maternité / Paternité</option>
+<option>Autre</option>
+</select>
+
+<input type="date" id="start">
+<input type="date" id="end">
+
+<textarea id="reason" placeholder="Motif"></textarea>
+
+<!-- ✅ الأدوار الجديدة -->
+<select id="role">
+<option value="">Rôle</option>
+<option>Médecin</option>
+<option>Infirmier / Infirmière</option>
+<option>Sage-femme</option>
+<option>Administratif</option>
+<option>Technicien</option>
+<option>Agent de nettoyage</option>
+</select>
+
+<button id="send">Envoyer la demande</button>
+
+</div>
+
+<script>
+document.getElementById("send").addEventListener("click", function(){
+
+let nom = document.getElementById("nom").value.trim();
+let prenom = document.getElementById("prenom").value.trim();
+let service = document.getElementById("service").value;
+let type = document.getElementById("type").value;
+let start = document.getElementById("start").value;
+let end = document.getElementById("end").value;
+let reason = document.getElementById("reason").value.trim();
+let role = document.getElementById("role").value;
+
+// ✅ التحقق الصحيح
+if(!nom||!prenom||!service||!type||!start||!end||!role){
+    alert("Veuillez remplir tous les champs !");
+    return;
+}
+
+// ✅ جلب الطلبات
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+// ✅ إضافة الطلب
+requests.push({
+    nom: nom,
+    prenom: prenom,
+    service: service,
+    type: type,
+    start: start,
+    end: end,
+    reason: reason,
+    role: role,
+    status: "En attente"
+});
+
+// ✅ حفظ
+localStorage.setItem("requests", JSON.stringify(requests));
+
+// ✅ رسالة نجاح
+alert("✅ Demande envoyée avec succès !");
+
+// ✅ إعادة تعيين
+document.getElementById("nom").value = "";
+document.getElementById("prenom").value = "";
+document.getElementById("service").selectedIndex = 0;
+document.getElementById("type").selectedIndex = 0;
+document.getElementById("start").value = "";
+document.getElementById("end").value = "";
+document.getElementById("reason").value = "";
+document.getElementById("role").selectedIndex = 0;
+
+});
+</script>
+
+</body>
+</html>
